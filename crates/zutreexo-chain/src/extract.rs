@@ -137,7 +137,7 @@ pub fn summarize_block(block: &Block) -> Result<BlockSummary, ExtractError> {
             if let transparent::Input::PrevOut { outpoint, .. } = input {
                 summary
                     .transparent_spends
-                    .push(OutPoint::from_zebra(outpoint));
+                    .push(OutPoint::from_zebra(&outpoint));
             }
         }
 
@@ -171,17 +171,17 @@ pub fn summarize_block(block: &Block) -> Result<BlockSummary, ExtractError> {
         // already flattens that, so no doubling here.
         let sprout = summary.nullifiers.entry(PoolId::Sprout).or_default();
         for nullifier in transaction.sprout_nullifiers() {
-            sprout.push(Value::from_bytes((*nullifier).into()));
+            sprout.push(Value::from_bytes(nullifier.into()));
         }
 
         let sapling = summary.nullifiers.entry(PoolId::Sapling).or_default();
         for nullifier in transaction.sapling_nullifiers() {
-            sapling.push(Value::from_bytes((*nullifier).into()));
+            sapling.push(Value::from_bytes(nullifier.into()));
         }
 
         let orchard = summary.nullifiers.entry(PoolId::Orchard).or_default();
         for nullifier in transaction.orchard_nullifiers() {
-            orchard.push(Value::from_bytes((*nullifier).into()));
+            orchard.push(Value::from_bytes(nullifier.into()));
         }
 
         let ironwood = summary.nullifiers.entry(PoolId::Ironwood).or_default();
